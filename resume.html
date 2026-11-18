@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ajith M - Resume</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', Arial, sans-serif;
+      background: #f0f2f5;
+      color: #1f2937;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── Toolbar ───────────────────────────────────────────────────────── */
+    .resume-toolbar {
+      background: #141825;
+      color: #e8eaf0;
+      padding: 12px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px solid #2a2f3d;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .resume-toolbar h2 {
+      font-size: 0.95rem;
+      color: #9b5de5;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .toolbar-actions {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .btn-print {
+      background: #9b5de5;
+      color: #fff;
+      font-weight: 600;
+      font-size: 0.85rem;
+      padding: 8px 18px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.2s;
+    }
+    .btn-print:hover { background: #8347cc; }
+
+    .btn-back {
+      color: #7a7f90;
+      text-decoration: none;
+      font-size: 0.85rem;
+      padding: 7px 14px;
+      border-radius: 6px;
+      border: 1px solid #2a2f3d;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s;
+    }
+    .btn-back:hover { color: #e8eaf0; border-color: #7a7f90; }
+
+    /* ── Resume Paper Container ────────────────────────────────────────── */
+    .resume-wrapper {
+      padding: 30px 16px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .resume-paper {
+      background: #fff;
+      width: 100%;
+      max-width: 800px;
+      min-height: 1050px;
+      padding: 36px 42px;
+      box-shadow: 0 4px 25px rgba(0,0,0,0.08);
+      border-radius: 4px;
+      line-height: 1.42;
+      color: #222;
+      position: relative;
+    }
+
+    /* ── Resume Header (Exact format from Ajith_Resume.pdf) ─────────────── */
+    .r-head {
+      text-align: center;
+      border-bottom: 1.5px solid #1f2937;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+    }
+    .r-head h1 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: #111;
+      letter-spacing: -0.3px;
+      margin-bottom: 4px;
+    }
+    .r-subhead {
+      font-size: 0.82rem;
+      color: #4b5563;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      align-items: center;
+    }
+    .r-subhead a {
+      color: #111;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .r-subhead a:hover {
+      text-decoration: underline;
+      color: #2563eb;
+    }
+    .r-dot {
+      color: #9ca3af;
+      font-size: 0.75rem;
+    }
+
+    /* ── Sections ──────────────────────────────────────────────────────── */
+    .r-sec {
+      margin-bottom: 14px;
+    }
+    .r-sec-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: #111;
+      border-bottom: 1px solid #d1d5db;
+      padding-bottom: 3px;
+      margin-bottom: 8px;
+    }
+
+    .r-summary {
+      font-size: 0.81rem;
+      line-height: 1.45;
+      color: #374151;
+      text-align: justify;
+    }
+
+    /* ── Item Block ────────────────────────────────────────────────────── */
+    .r-item {
+      margin-bottom: 8px;
+    }
+    .r-item:last-child {
+      margin-bottom: 0;
+    }
+    .r-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 0.83rem;
+    }
+    .r-bold {
+      font-weight: 700;
+      color: #111;
+    }
+    .r-italic {
+      font-style: italic;
+      color: #4b5563;
+      font-size: 0.8rem;
+    }
+    .r-date {
+      color: #4b5563;
+      font-size: 0.78rem;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    /* Bullet list */
+    .r-bullets {
+      list-style-type: disc;
+      padding-left: 18px;
+      margin-top: 4px;
+      font-size: 0.8rem;
+      color: #374151;
+      line-height: 1.4;
+    }
+    .r-bullets li {
+      margin-bottom: 2px;
+    }
+
+    /* ── Technical Skills Layout ───────────────────────────────────────── */
+    .r-skills-list {
+      font-size: 0.81rem;
+      color: #374151;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .r-skill-line {
+      display: flex;
+      gap: 6px;
+    }
+    .r-skill-label {
+      font-weight: 700;
+      color: #111;
+      min-width: 95px;
+    }
+
+    /* ── Projects List (Auto updated from portfolio & admin) ───────────── */
+    .r-proj-item {
+      font-size: 0.81rem;
+      margin-bottom: 6px;
+      line-height: 1.42;
+    }
+    .r-proj-item:last-child {
+      margin-bottom: 0;
+    }
+    .r-proj-title {
+      font-weight: 700;
+      color: #111;
+    }
+    .r-proj-link {
+      font-size: 0.75rem;
+      color: #2563eb;
+      text-decoration: none;
+      margin-left: 6px;
+    }
+    .r-proj-link:hover {
+      text-decoration: underline;
+    }
+    .r-proj-desc {
+      color: #374151;
+    }
+    .r-proj-tech {
+      color: #6b7280;
+      font-size: 0.76rem;
+      font-weight: 500;
+      margin-top: 1px;
+    }
+
+    /* ── Auto Scale Font When Content Grows (Fit to 1 or 2 Pages) ──────── */
+    .resume-compact {
+      font-size: 0.95em;
+    }
+    .resume-compact .r-sec {
+      margin-bottom: 10px;
+    }
+    .resume-compact .r-head {
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+    }
+    .resume-compact .r-head h1 {
+      font-size: 1.6rem;
+    }
+
+    /* ── Print Styling (Exact clean pages) ──────────────────────────────── */
+    @media print {
+      body {
+        background: #fff !important;
+        color: #000 !important;
+      }
+      .resume-toolbar {
+        display: none !important;
+      }
+      .resume-wrapper {
+        padding: 0 !important;
+        display: block !important;
+      }
+      .resume-paper {
+        box-shadow: none !important;
+        border-radius: 0 !important;
+        padding: 24px 30px !important;
+        max-width: 100% !important;
+        width: 100% !important;
+        min-height: auto !important;
+      }
+      a {
+        color: #000 !important;
+        text-decoration: none !important;
+      }
+      /* Prevent awkward mid-item page breaks */
+      .r-item, .r-proj-item, .r-sec-title, .r-head {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      .r-sec {
+        break-inside: auto;
+        page-break-inside: auto;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .resume-paper {
+        padding: 24px 18px;
+      }
+      .r-subhead {
+        flex-direction: column;
+        gap: 4px;
+      }
+      .r-dot {
+        display: none;
+      }
+      .r-row {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top bar -->
+  <div class="resume-toolbar">
+    <h2>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+      Resume Viewer
+    </h2>
+    <div class="toolbar-actions">
+      <a href="index.html" class="btn-back">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+        Back to Portfolio
+      </a>
+      <button class="btn-print" onclick="window.print()">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+        Print / Save PDF
+      </button>
+    </div>
+  </div>
+
+  <!-- Document -->
+  <div class="resume-wrapper">
+    <div class="resume-paper" id="resumeDoc">
+
+      <!-- Header -->
+      <header class="r-head">
+        <h1 id="rName">Ajith M</h1>
+        <div class="r-subhead">
+          <span id="rLocation">Tuticorin, Tamil Nadu, India</span>
+          <span class="r-dot">•</span>
+          <span id="rPhone">+91 9025220152</span>
+          <span class="r-dot">•</span>
+          <a href="mailto:arunajith4544@gmail.com" id="rMail">arunajith4544@gmail.com</a>
+          <span class="r-dot">•</span>
+          <a href="https://linkedin.com/in/ajith-m-914885355" target="_blank" id="rLinkedin">LinkedIn</a>
+          <span class="r-dot">•</span>
+          <a href="https://github.com/Ajith1303" target="_blank" id="rGithub">GitHub</a>
+        </div>
+      </header>
+
+      <!-- Professional Summary -->
+      <section class="r-sec">
+        <div class="r-sec-title">Professional Summary</div>
+        <p class="r-summary" id="rAbout">
+          Aspiring Full Stack Developer currently pursuing a B.Tech degree at Kings Engineering College, with internship experience in web development. Skilled in JavaScript, React.js, Node.js, Python, SQL, HTML, and CSS, seeking opportunities to build scalable web applications.
+        </p>
+      </section>
+
+      <!-- Education -->
+      <section class="r-sec">
+        <div class="r-sec-title">Education</div>
+        <div class="r-item">
+          <div class="r-row">
+            <span class="r-bold">Kings Engineering College</span>
+            <span class="r-italic">Tamil Nadu, India</span>
+          </div>
+          <div class="r-row">
+            <span>Bachelor of Technology (B.Tech) - IT</span>
+            <span class="r-date">2024 - Present</span>
+          </div>
+          <div style="font-size:0.79rem;color:#4b5563;margin-top:2px;">Currently pursuing undergraduate studies.</div>
+        </div>
+      </section>
+
+      <!-- Experience -->
+      <section class="r-sec">
+        <div class="r-sec-title">Experience</div>
+        <div class="r-item">
+          <div class="r-row">
+            <span class="r-bold">Prodigy Infotech</span>
+            <span class="r-date">Jan 2026 - Feb 2026</span>
+          </div>
+          <div class="r-italic" style="margin-bottom:3px;">Web Developer Intern</div>
+          <ul class="r-bullets">
+            <li>Developed responsive user interfaces using HTML, CSS, and JavaScript.</li>
+            <li>Assisted in frontend feature implementation and debugging.</li>
+            <li>Collaborated with backend developers for API integration.</li>
+            <li>Improved website performance and user experience across devices.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Technical Skills (Syncs dynamically with your Skills section!) -->
+      <section class="r-sec">
+        <div class="r-sec-title">Technical Skills</div>
+        <div class="r-skills-list" id="rSkillsList">
+          <div class="r-skill-line">
+            <span class="r-skill-label">Languages:</span>
+            <span id="skillLanguages">JavaScript, Python, SQL</span>
+          </div>
+          <div class="r-skill-line">
+            <span class="r-skill-label">Frontend:</span>
+            <span id="skillFrontend">HTML5, CSS3, React.js</span>
+          </div>
+          <div class="r-skill-line">
+            <span class="r-skill-label">Backend:</span>
+            <span id="skillBackend">Node.js, Django</span>
+          </div>
+          <div class="r-skill-line">
+            <span class="r-skill-label">Database:</span>
+            <span id="skillDatabase">SQL</span>
+          </div>
+          <div class="r-skill-line">
+            <span class="r-skill-label">Tools:</span>
+            <span>Git, GitHub, VS Code</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Projects (Auto updated from portfolio & admin) -->
+      <section class="r-sec">
+        <div class="r-sec-title">Projects</div>
+        <div id="rProjectsContainer">
+          <!-- Dynamically populated -->
+        </div>
+      </section>
+
+      <!-- Certifications -->
+      <section class="r-sec">
+        <div class="r-sec-title">Certifications</div>
+        <ul class="r-bullets" style="padding-left:16px;">
+          <li><strong>IBM:</strong> Web Development, Cyber Security</li>
+          <li><strong>Cisco Networking Academy:</strong> Python Essentials 1 & Python Essentials 2</li>
+          <li><strong>Python Programming for Beginners</strong> (Udemy), <strong>Data Structures in Python</strong> (UniAthena)</li>
+          <li><strong>Oracle DevGym SQL</strong>, <strong>SQL Certification</strong> (Simplilearn)</li>
+        </ul>
+      </section>
+
+      <!-- Soft Skills & Hobbies -->
+      <section class="r-sec">
+        <div class="r-sec-title">Additional Information</div>
+        <div style="font-size:0.81rem;color:#374151;display:flex;flex-direction:column;gap:3px;">
+          <div><strong style="color:#111;">Soft Skills:</strong> Quick Learner, Communication, Leadership, Time Management, Adaptability</div>
+          <div><strong style="color:#111;">Hobbies:</strong> Designing, Editing, Learning New Technologies</div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- Firebase & Auto Adjust Scripts -->
+  <script type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
+    import { getFirestore, collection, doc, onSnapshot } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
+
+    // Default projects from Ajith_Resume.pdf + Portfolio defaults
+    const defaultResumeProjects = [
+      {
+        title: "E-Commerce Site",
+        description: "Developed a full-featured online shopping platform with product listings, cart management, and responsive UI.",
+        tech: ["React", "JavaScript", "CSS"],
+        link: "https://github.com/Ajith1303"
+      },
+      {
+        title: "College Discovery Platform",
+        description: "Built a platform to help students explore colleges, courses, and admission-related information.",
+        tech: ["React", "Node.js", "SQL"],
+        link: "https://github.com/Ajith1303"
+      },
+      {
+        title: "Notes Sharing Site",
+        description: "Created a web application for uploading, sharing, and downloading academic notes.",
+        tech: ["Node.js", "Express", "MongoDB"],
+        link: "https://github.com/Ajith1303"
+      },
+      {
+        title: "Task Manager / Todo Application",
+        description: "Designed a task management application with CRUD functionality and local storage support.",
+        tech: ["JavaScript", "HTML5", "CSS3"],
+        link: "https://github.com/Ajith1303"
+      },
+      {
+        title: "Personal Portfolio Website",
+        description: "Built and deployed a personal portfolio website showcasing projects, skills, and achievements with live admin sync.",
+        tech: ["HTML5", "CSS3", "JavaScript", "Firebase"],
+        link: "https://github.com/Ajith1303"
+      }
+    ];
+
+    function renderProjects(projects) {
+      const container = document.getElementById('rProjectsContainer');
+      container.innerHTML = projects.map(p => `
+        <div class="r-proj-item">
+          <span class="r-proj-title">${p.title}</span>
+          ${p.link && p.link !== '#' ? `<a href="${p.link}" target="_blank" class="r-proj-link">[Link]</a>` : ''}
+          <span class="r-proj-desc">: ${p.description || ''}</span>
+          ${p.tech && p.tech.length ? `<div class="r-proj-tech">Technologies: ${Array.isArray(p.tech) ? p.tech.join(', ') : p.tech}</div>` : ''}
+        </div>
+      `).join('');
+
+      adjustResumeLayout();
+    }
+
+    // Auto fit layout / font size calculation
+    function adjustResumeLayout() {
+      const doc = document.getElementById('resumeDoc');
+      if (!doc) return;
+
+      const totalItems = doc.querySelectorAll('.r-proj-item').length;
+      // If content is heavy, automatically compress margins & font size slightly so it fits beautifully
+      if (totalItems > 5) {
+        doc.classList.add('resume-compact');
+      } else {
+        doc.classList.remove('resume-compact');
+      }
+    }
+
+    // Initial render
+    renderProjects(defaultResumeProjects);
+
+    // Firebase live sync
+    const firebaseConfig = {
+      apiKey: "AIzaSyCYUaiHi3goLjhXjdMnZYF9Sv42BR6TzKA",
+      authDomain: "ajith-portfolio-e8ace.firebaseapp.com",
+      projectId: "ajith-portfolio-e8ace",
+      storageBucket: "ajith-portfolio-e8ace.firebasestorage.app",
+      messagingSenderId: "88939116848",
+      appId: "1:88939116848:web:8776dc0e351b0db22cb0f5",
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    // 1. Live Sync: About / Header Contact
+    onSnapshot(doc(db, 'portfolio', 'about'), snap => {
+      if (!snap.exists()) return;
+      const d = snap.data();
+      if (d.name) document.getElementById('rName').textContent = d.name;
+      if (d.aboutText) document.getElementById('rAbout').textContent = d.aboutText;
+      if (d.email) {
+        const mail = document.getElementById('rMail');
+        mail.href = `mailto:${d.email}`;
+        mail.textContent = d.email;
+      }
+      if (d.github) document.getElementById('rGithub').href = d.github;
+      if (d.linkedin) document.getElementById('rLinkedin').href = d.linkedin;
+    });
+
+    // 2. Live Sync: Skills
+    onSnapshot(collection(db, 'skills'), snap => {
+      if (snap.empty) return;
+      const skills = [];
+      snap.forEach(d => skills.push(d.data()));
+      
+      const skillNames = skills.map(s => s.name);
+      // Group them or show updated technical skills
+      const languages = skillNames.filter(n => ['JavaScript', 'Python', 'SQL', 'C', 'Java'].some(k => n.toLowerCase().includes(k.toLowerCase())));
+      const frontend  = skillNames.filter(n => ['HTML', 'CSS', 'React', 'Vue', 'Angular', 'Tailwind'].some(k => n.toLowerCase().includes(k.toLowerCase())));
+      const backend   = skillNames.filter(n => ['Node', 'Django', 'Express', 'Flask', 'PHP'].some(k => n.toLowerCase().includes(k.toLowerCase())));
+
+      if (languages.length) document.getElementById('skillLanguages').textContent = languages.join(', ');
+      if (frontend.length)  document.getElementById('skillFrontend').textContent  = frontend.join(', ');
+      if (backend.length)   document.getElementById('skillBackend').textContent   = backend.join(', ');
+    });
+
+    // 3. Live Sync: Projects (Preserve standard defaults + Append/Update newly added projects)
+    onSnapshot(collection(db, 'projects'), snap => {
+      if (snap.empty) {
+        renderProjects(defaultResumeProjects);
+        return;
+      }
+
+      const firestoreProjects = [];
+      const firestoreTitles = new Set();
+      snap.forEach(d => {
+        const data = d.data();
+        firestoreProjects.push(data);
+        if (data.title) firestoreTitles.add(data.title.trim().toLowerCase());
+      });
+
+      // Filter default resume projects that haven't been replaced
+      const remainingDefaults = defaultResumeProjects.filter(dp => !firestoreTitles.has(dp.title.trim().toLowerCase()));
+      const combinedProjects = [...firestoreProjects, ...remainingDefaults];
+
+      renderProjects(combinedProjects);
+    });
+  </script>
+</body>
+</html>
